@@ -16,6 +16,8 @@ this repository (GitHub, Settings, Applications).
   `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, healthcheck `/health`.
 - **frontend**: root directory `/frontend`, built from `frontend/Dockerfile` (nginx:alpine). Only the HTML pages,
   `css/`, `img/`, `js/` and `vendor/` are copied. Healthcheck `/health` (nginx answers it directly).
+  nginx serves `.mjs` as `text/javascript`: its default types lack it, and onnxruntime-web on `walk.html` loads one
+  as a module.
 
 Build and deploy settings live on the Railway services, not in the repository. Railway marks `railway.toml` as
 deprecated and reads it only from the repo root, so the repo has none (commit `e86c5dd`).

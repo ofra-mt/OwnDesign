@@ -239,3 +239,11 @@ on the cloud not yet run. Pages: [deployment](deployment.md).
 ## [2026-11-30] infra | Supabase redirect URLs for Railway
 `auth.html` of the dev and production frontends added to Supabase Auth Redirect URLs (exact URLs, no wildcard,
 like the localhost entries). Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] test | Browser journeys against Railway dev
+With the new `E2E_SITE` (branch `test/e2e-remote-site`, `2891cd2`) the 12 browser journeys ran against the dev
+frontend: 11 passed, the real-YOLOv8 walk test failed. Cause: nginx served `ort-wasm-simd-threaded.mjs` as
+`application/octet-stream` and the browser refused the module. Fixed on `fix/nginx-mjs-mime` (`6aa6737`),
+deployed to the dev frontend, then 12 of 12 passed. Local regression on the test branch: backend 137 passed,
+frontend 71 passed. Security review of both commits (done inline, two small changes): no finding; `nosniff`
+still set on `.mjs`. Pages: [testing](testing.md), [deployment](deployment.md).
