@@ -3,9 +3,11 @@
 a guest follows a studio link, builds a plan, is asked to register before it can be
 saved, registers, and the saved geometry survives a reload and is visible to the designer.
 
-Starts the backend and the static frontend itself unless they are already running.
+Starts the backend and the static frontend itself unless they are already running. With E2E_SITE set
+(e.g. a Railway frontend URL) the journeys run against that deployed site instead and start nothing.
 """
 
+import os
 import socket
 import subprocess
 import sys
@@ -18,11 +20,14 @@ from tests.conftest import needs_supabase, unique_email
 
 BACKEND = Path(__file__).resolve().parents[1]
 FRONTEND = BACKEND.parent / "frontend"
-SITE = "http://127.0.0.1:5500"
+REMOTE = os.getenv("E2E_SITE", "").rstrip("/")
+SITE = REMOTE or "http://127.0.0.1:5500"
 
 pytestmark = [
     needs_supabase,
-    pytest.mark.skipif(not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
+    pytest.mark.skipif(
+        not REMOTE and not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"
+    ),
 ]
 
 
@@ -47,6 +52,9 @@ def _serve(port: int, command: list[str], cwd: Path):
 
 @pytest.fixture(scope="module")
 def servers():
+    if REMOTE:  # the deployed site is already running
+        yield
+        return
     started = [
         _serve(8000, [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"], BACKEND),
         _serve(5500, [sys.executable, "-m", "http.server", "5500", "--bind", "127.0.0.1"], FRONTEND),
@@ -55,6 +63,7 @@ def servers():
     for process in started:
         if process:
             process.terminate()
+            process.wait(timeout=10)  # or the next module could find the dying server still listening
 
 
 def metric(page, name: str) -> str:
@@ -96,6 +105,24 @@ def test_guest_builds_plan_registers_and_saves(servers, page, api, make_user):
     page.locator("#catalog button[data-type=chair]").press("Enter")
     page.keyboard.press("Enter")
     assert furniture.count() == 2
+
+    # The 3D walkthrough walks the draft: the outer wall stops the walker, and W does not reach the wall tool.
+    page.get_by_role("button", name="3D walkthrough").click()
+    page.locator("#walk canvas[data-position]").wait_for()
+    page.keyboard.down("w")
+    stopped = page.locator("#walk canvas[data-position$=',30']")  # an attribute wait: the page's CSP forbids eval
+    stopped.wait_for()
+    page.wait_for_timeout(500)
+    page.keyboard.up("w")
+    assert stopped.count() == 1
+    # Saving still works here: a guest is asked for an account.
+    page.keyboard.press("Control+s")
+    page.get_by_role("heading", name="Create an account to save your plan").wait_for()
+    page.get_by_role("button", name="Not now").click()
+    page.keyboard.press("Escape")
+    page.locator("#walk").wait_for(state="hidden")
+    assert page.locator("#tool-name").inner_text() == "Select and move"
+    assert (walls.count(), furniture.count()) == (8, 2)
 
     # Scenario 1: a guest cannot persist; saving asks for an account.
     page.locator("#save").click()

@@ -24,6 +24,7 @@
       <a href="wizard.html" id="tab-wizard">Guided Room Wizard</a>
       <a href="#" aria-current="page">2D Interactive Canvas</a>
       <a href="design.html" id="tab-design" class="compact-only" hidden>Brief &amp; Materials</a>
+      <a href="walk.html" id="tab-walk" class="compact-only" hidden>How We Move</a>
       <a href="consultant.html" id="tab-consultant" class="compact-only" hidden>AI Consultant</a>
       <span title="Coming in a later phase">3D Render Views</span>
       <span title="Coming in a later phase">Dossier &amp; Budget</span>
@@ -42,6 +43,7 @@
         <a href="#" aria-current="page"><span class="icon" aria-hidden="true">architecture</span>Architectural Canvas</a>
         <a href="wizard.html" id="nav-wizard"><span class="icon" aria-hidden="true">auto_awesome</span>Guided Wizard</a>
         <a href="design.html" id="nav-design" hidden><span class="icon" aria-hidden="true">palette</span>Brief &amp; Materials</a>
+        <a href="walk.html" id="nav-walk" hidden><span class="icon" aria-hidden="true">directions_walk</span>How We Move</a>
         <a href="consultant.html" id="nav-consultant" hidden><span class="icon" aria-hidden="true">forum</span>AI Consultant</a>
         <span title="Coming in a later phase"><span class="icon" aria-hidden="true">view_in_ar</span>Spatial Renders</span>
         <span title="Coming in a later phase"><span class="icon" aria-hidden="true">receipt_long</span>Dossier &amp; Specs</span>
@@ -60,8 +62,9 @@
         <span class="chip ok" id="context-role"></span>
       </div>
       <div class="group">
-        <span class="chip"><span class="icon" aria-hidden="true" style="font-size: 14px">grid_4x4</span>Grid: 0.1m snap</span>
-        <span class="chip"><span class="icon" aria-hidden="true" style="font-size: 14px">straighten</span>Auto-dim: on</span>
+        <span class="chip wide"><span class="icon" aria-hidden="true" style="font-size: 14px">grid_4x4</span>Grid: 0.1m snap</span>
+        <span class="chip wide"><span class="icon" aria-hidden="true" style="font-size: 14px">straighten</span>Auto-dim: on</span>
+        <button type="button" id="walk-open"><span class="icon" aria-hidden="true">directions_walk</span>3D walkthrough</button>
       </div>
     </div>
 
@@ -92,6 +95,19 @@
       </div>
 
       <aside class="inspector" id="inspector" aria-label="Element inspector"></aside>
+
+      <section class="walk" id="walk" hidden aria-label="3D walkthrough">
+        <p class="floating" id="walk-hint">Drag to look around. Walk with W A S D or the arrows. Esc returns to the plan.<br>Conceptual view with assumed heights.</p>
+        <button type="button" class="floating" id="walk-close">Back to 2D plan</button>
+        <div class="floating" id="walk-pad" role="group" aria-label="Walking controls">
+          <button type="button" data-move="turnLeft" aria-label="Turn left"><span class="icon" aria-hidden="true">rotate_left</span></button>
+          <button type="button" data-move="forward" aria-label="Walk forward"><span class="icon" aria-hidden="true">arrow_upward</span></button>
+          <button type="button" data-move="turnRight" aria-label="Turn right"><span class="icon" aria-hidden="true">rotate_right</span></button>
+          <button type="button" data-move="left" aria-label="Step left"><span class="icon" aria-hidden="true">arrow_back</span></button>
+          <button type="button" data-move="back" aria-label="Walk back"><span class="icon" aria-hidden="true">arrow_downward</span></button>
+          <button type="button" data-move="right" aria-label="Step right"><span class="icon" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </section>
     </div>
   </main>
 

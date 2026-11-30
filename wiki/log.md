@@ -101,3 +101,149 @@ Several findings fixed (suspended studios, upload race, consultant cap and conte
 ## [2026-11-23] test | Phase 2 verified
 Backend 94 passed, frontend 31 passed. Pages: [testing](testing.md).
 
+## [2026-11-26] plan | Tests in GitHub Actions
+Plan approved by the user: everything runs in CI, a separate Supabase key for CI, report only.
+Pages: [decisions](decisions.md).
+
+## [2026-11-26] security | Review of the CI plan and workflow
+Security-reviewer agent on the plan (2 high: branch-limited environment, separate key; both adopted), then
+security-reviewer and code-reviewer agents on the file (no critical, high or medium security finding; four small
+fixes applied), then `security-review` on the commits: no finding. Pages: [security](security.md),
+[open-items](open-items.md).
+
+## [2026-11-26] infra | CI workflow and the `ci` environment
+`.github/workflows/ci.yml` with jobs `frontend`, `backend`, `backend-unit`; GitHub environment `ci` limited to
+`dev` and `main`, holding the Supabase URL and publishable key. Found on the way: `test_consultant.py` imported
+`app.main` at module level, so the suite crashed instead of skipping without settings; fixed. Commits `0150113`,
+`dff701b`. Pages: [testing](testing.md), [security](security.md), [decisions](decisions.md).
+
+## [2026-11-26] test | CI verified, except the full backend run
+Local: backend 100 passed, frontend 31 passed. Clean clone without settings: 22 passed, 78 skipped. On GitHub:
+red check on a pull request with a failing test, refusal of a branch outside the environment's rule, failure on a
+missing secret, all as intended. The temporary pull request #25 was closed and its branch deleted. Open: a
+green `backend` run, waiting for the CI secret key. Pages: [testing](testing.md), [open-items](open-items.md).
+
+## [2026-11-26] docs | Plan export specification added
+The plan export feature specification (PNG, PDF and DXF downloads of a saved plan version, with a
+conceptual-plan notice and a studio activity event) added as a raw source at `specs/plan-export.md`.
+Technical validation (section 10 of the spec) comes before implementation. Pages: [index](index.md).
+
+## [2026-11-26] docs | Pull request #9 merged: plan export specification
+A document only (`specs/plan-export.md`, 145 lines), read in full: no code, no secrets. Its "confirmed product
+decisions" are the contributor's; the index line now says so. Conflict in this log resolved by keeping both
+sides. Frontend 31 passed; the backend suite was not run for a document. Commits `3a7a741`, `b63440f`.
+Pages: [index](index.md).
+
+## [2026-11-26] build | Studio branding preview
+`branding.html`: logo upload (PNG, JPG, WebP, 2 MB), four colour presets, custom primary, background and
+text colours with a contrast check, live preview. Browser only, nothing saved. Frontend 39 passed; manual
+check in Chrome. Backend integration and browser journeys not run (Supabase not configured).
+Pages: [overview](overview.md), [design](design.md), [open-items](open-items.md).
+
+## [2026-11-26] build | Pull request #8 merged: studio branding preview
+Browser-only preview page (`frontend/branding.html`); nothing saved or sent. Static read, then code-reviewer and
+security-reviewer agents: no critical or high finding; nine files, no network, storage or dynamic code; CSP as on
+the other pages. One medium note on the contrast check and smaller ones are in [open-items](open-items.md); the
+contributor's code was not changed. On the merged tree: backend 100 passed, frontend 39 passed. No browser journey
+for the page yet. Commits `2552d1d` (merge) and the two that follow it. Pages: [open-items](open-items.md).
+
+The six entries that follow came with pull request #14 and describe work in the contributor's fork. "The user"
+in them was the contributor's own user, and the Supabase project and test run were theirs, not this project's.
+
+## [2026-11-26] decision | 3D walkthrough chosen (in the contributor's fork)
+The contributor chose a first-person walkthrough, against PRD 3.3. Pages: [decisions](decisions.md),
+[open-items](open-items.md).
+
+## [2026-11-26] build | 3D walkthrough in the plan editor
+Tests first for the geometry. Commits `5b50e33`, `3a688e3`, `ed51665`. Pages: [overview](overview.md),
+[architecture](architecture.md).
+
+## [2026-11-26] security | Review of the walkthrough, and a code review
+No security finding. Code review: sharp-angle walls could be crossed, oversized plans froze the tab, Ctrl+S
+did not save in 3D. Fixed in `ff3c9bf`, which also fixes the new browser journey (the page's policy blocks
+`wait_for_function`). Pages: [security](security.md).
+
+## [2026-11-26] infra | The contributor's own Supabase project
+Created by the contributor for their fork, migrations and auth settings applied. Not this project's database.
+
+## [2026-11-26] test | Walkthrough verified (in the contributor's fork)
+Backend 100 passed, frontend 49 passed, as reported by the contributor. Pages: [testing](testing.md).
+
+## [2026-11-26] docs | Walkthrough sent as a pull request
+No write access to the repository, so the work goes from a fork to `dev` as a pull request. The local
+commits were re-authored before publishing, and the hashes above updated. Pages: [log](log.md).
+
+## [2026-11-26] build | Pull request #14 merged: 3D walkthrough in the plan editor
+First-person, view-only walkthrough opened from the editor; three.js 0.180.0 vendored. Before any of it ran: the
+vendored files compared by SHA-256 with the npm package (identical), the test and editor changes read, then
+code-reviewer and security-reviewer agents: no critical or high finding. One medium and four low notes are in
+[open-items](open-items.md); the contributor's code was not changed. Six wiki conflicts resolved by keeping both
+sides; the contributor's wiki text spoke of "the user", which was re-attributed
+([decisions](decisions.md), "From merged pull requests"). On the merged tree: backend 100 passed, frontend 57
+passed. Commits `5bb03bf` (merge), `5c86f5b`. Pages: [decisions](decisions.md), [security](security.md),
+[testing](testing.md), [open-items](open-items.md).
+
+## [2026-11-26] test | Pull request #19 reviewed, not merged: version comparison
+Code-reviewer and security-reviewer agents, then its tests on a trial merge onto `dev`: frontend 63 passed, its
+unit and API tests passed, one of its four browser journeys failed (it asserts on text that the stylesheet
+uppercases, and a later step cannot pass). Also confirmed in the code: the details panel renders the text "null",
+and the comparison and the 3D walkthrough can be open at once. No security finding in the code; the endpoint
+reads through RLS. Its wiki recorded "the app is for customers, not internal designers" as the user's decision;
+not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
+Nothing of it is on `dev`.
+
+## [2026-11-26] plan | How we move: walking paths from a short video
+The user brought the idea (one person, fixed camera, one path, client notes). Plan approved: detection in the
+browser, path drawn over a still frame, notes on the path. The user first chose COCO-SSD over YOLOv8 because of
+the AGPL licence, then asked for YOLOv8. Pages: [walk-paths](walk-paths.md), [decisions](decisions.md).
+
+## [2026-11-26] build | How we move
+Migration `20261126130000_walk_paths.sql` (applied to the dev project with the user's approval),
+`backend/app/routes/walk.py`, `frontend/walk.html`, YOLOv8n (ONNX) with onnxruntime-web in the browser. Commits
+`00d4342`, `8db867c`, `4306f3c`, `878fb02`. Pages: [walk-paths](walk-paths.md), [architecture](architecture.md),
+[overview](overview.md), [open-items](open-items.md), [index](index.md).
+
+## [2026-11-26] test | How we move
+Frontend 71 passed, walking-path API 34 passed, browser 3 passed (real YOLOv8 in one), full backend 133 passed and
+1 failed on a Supabase timeout that passed when run again. Pages: [testing](testing.md).
+
+## [2026-11-26] security | How we move
+`security-review`: no finding. Pages: [security](security.md).
+
+## [2026-11-26] docs | How we move sent as pull request #29
+From the fork branch `feat/walk-paths` to `dev`, with screenshots from `design/walk/`. Not merged.
+
+## [2026-11-30] infra | Railway project with dev and production environments
+New Railway project `owndesign` from the fork `ofra-mt/OwnDesign`: environments `dev` (branch `dev`) and
+`production` (branch `main`), services `frontend` and `backend` in each, with a public domain each. Frontend:
+nginx image that writes `js/config.js` from environment variables at start. Backend: Railpack, uvicorn. Both
+backends deploy and answer `/health`. The frontends fail until the Dockerfile reaches their branch. Regression:
+backend 100 passed, frontend 57 passed. Security review of the new commits: no findings. Commits `c9196d9`,
+`e86c5dd`. Pages: [deployment](deployment.md), [decisions](decisions.md), [open-items](open-items.md).
+
+## [2026-11-30] build | How we move merged into the fork's dev
+Pull request ofra-mt/OwnDesign#2 merged at the user's request (merge commit `f00e472`), so Railway `dev`
+deploys the walk page. The same work is still open upstream as pull request #29. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway deploys on push
+The Railway GitHub app was given access to `ofra-mt/OwnDesign`; deploy triggers created for both services in both
+environments (`dev` and `main`, wait-for-CI off). Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] infra | Railway dev live
+Pull request ofra-mt/OwnDesign#1 merged into `dev` (`1950edc`); Railway deployed frontend and backend in `dev`, both
+SUCCESS. Checked on the cloud: `/health` 200 on both, `js/config.js` points at the dev backend and holds no secret
+key, `walk.html` and `vendor/yolov8n.onnx` served, `/.env` and `/package.json` 404, `/js/` 403 (no listing). CORS:
+the dev frontend origin is allowed, a foreign origin gets 400 without `Access-Control-Allow-Origin`. Browser E2E
+on the cloud not yet run. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Supabase redirect URLs for Railway
+`auth.html` of the dev and production frontends added to Supabase Auth Redirect URLs (exact URLs, no wildcard,
+like the localhost entries). Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] test | Browser journeys against Railway dev
+With the new `E2E_SITE` (branch `test/e2e-remote-site`, `2891cd2`) the 12 browser journeys ran against the dev
+frontend: 11 passed, the real-YOLOv8 walk test failed. Cause: nginx served `ort-wasm-simd-threaded.mjs` as
+`application/octet-stream` and the browser refused the module. Fixed on `fix/nginx-mjs-mime` (`6aa6737`),
+deployed to the dev frontend, then 12 of 12 passed. Local regression on the test branch: backend 137 passed,
+frontend 71 passed. Security review of both commits (done inline, two small changes): no finding; `nosniff`
+still set on `.mjs`. Pages: [testing](testing.md), [deployment](deployment.md).

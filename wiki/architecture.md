@@ -32,6 +32,9 @@ Phase 2 (`supabase/migrations/20261123*`): `project_briefs` (one JSON document p
 `ai_conversations` (unique per project and user), `ai_messages`, `storage_deletions` (queue of files to remove).
 Their SELECT policies go through `projects`, except conversations: only their own user reads them.
 
+Walking paths (`supabase/migrations/20261126130000_walk_paths.sql`): `walk_paths`, `walk_path_notes`, read
+through the project. Details: [walk-paths.md](walk-paths.md).
+
 ## Plan geometry
 
 One JSON document per version, validated in `backend/app/schemas.py` and edited by pure functions in
@@ -50,6 +53,12 @@ One JSON document per version, validated in `backend/app/schemas.py` and edited 
 `frontend/js/editor/`: `main.js` (state, tools, keyboard, save), `render.js` (SVG), `pointer.js`
 (drag, draw, pan, pinch, wheel), `panel.js` (inspector and versions). The whole canvas is redrawn on
 each change; the plan object is never mutated.
+
+**3D walkthrough:** `frontend/js/plan3d.js` (pure: wall boxes, collision, start point) and
+`editor/view3d.js` (three.js, loaded with `import()` only when opened). three.js 0.180.0 is vendored in
+`frontend/vendor/`. Assumed heights in cm: wall 260, door 210, window 90 to 210, eye 160. An opening cuts
+every wall lying along it, because adjacent rooms have overlapping walls. Plans needing more than 5000
+cuts are refused. No server or database change.
 
 ## API
 
@@ -75,3 +84,6 @@ Design assistance (`backend/app/routes/design.py`, `consultant.py`, catalog in `
   the endpoint answers 503.
 - **Frontend:** `design.html` (brief, materials, moodboard tabs), `consultant.html`; pure logic in
   `frontend/js/design-logic.js`.
+- **Walking paths:** `backend/app/routes/walk.py`, `frontend/walk.html`. The person detector (YOLOv8n, ONNX)
+  runs in the browser; `walk.html` alone adds `'wasm-unsafe-eval'` to its script policy for WebAssembly.
+  See [walk-paths.md](walk-paths.md).

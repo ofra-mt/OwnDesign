@@ -1,0 +1,6 @@
+// Written at container start from environment variables (docker/40-config.sh).
+export const config = {
+  apiUrl: "${API_URL}",
+  supabaseUrl: "${SUPABASE_URL}",
+  supabasePublishableKey: "${SUPABASE_PUBLISHABLE_KEY}",
+};
