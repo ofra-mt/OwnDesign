@@ -81,4 +81,4 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Production on Railway waits for `main`: `main` has no `frontend/Dockerfile` yet, so the production frontend fails its healthcheck until `dev` moves to `main` ([deployment](deployment.md)).
 - `dev` and `production` share one Supabase project, so their data is mixed.
 - The Railway frontend domains must be added to Supabase Auth Redirect URLs by hand.
-- `OPENAI_API_KEY` is not set on Railway; the consultant answers 503 there.
+- `OPENAI_API_KEY` is empty on Railway (the owner enters it by hand); the consultant answers 503 there.
