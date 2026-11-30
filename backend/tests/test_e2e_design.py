@@ -16,18 +16,21 @@ import pytest
 
 from tests.conftest import needs_supabase
 from tests.test_design import PNG
-from tests.test_e2e import BACKEND, FRONTEND, SITE, _listening, _serve, overflows
+from tests.test_e2e import BACKEND, FRONTEND, REMOTE, SITE, _listening, _serve, overflows
 from tests.test_geometry import VALID
 
 pytestmark = [
     needs_supabase,
-    pytest.mark.skipif(not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
+    pytest.mark.skipif(not REMOTE and not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
 ]
 
 @pytest.fixture(scope="module")
 def servers():
     """Same servers as test_e2e.py. When both files run in one session the other module's servers may
     still be shutting down as this one starts (and the reverse), so wait for ports to settle both ways."""
+    if REMOTE:  # the deployed site is already running
+        yield
+        return
     if _listening(8000) or _listening(5500):
         time.sleep(1)  # a server that was just terminated is gone after this; one left running stays
     started = [
