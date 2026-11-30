@@ -11,12 +11,12 @@ from types import SimpleNamespace
 import pytest
 
 from tests.conftest import needs_supabase
-from tests.test_e2e import FRONTEND, SITE, overflows
+from tests.test_e2e import FRONTEND, REMOTE, SITE, overflows
 from tests.test_e2e_design import MARKUP, servers, sign_in  # noqa: F401 (servers is a fixture)
 
 pytestmark = [
     needs_supabase,
-    pytest.mark.skipif(not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
+    pytest.mark.skipif(not REMOTE and not (FRONTEND / "js" / "config.js").exists(), reason="frontend/js/config.js missing"),
 ]
 
 # Records `seconds` of a 320x180 canvas with a dark box moving left to right; returns the WebM as base64.
