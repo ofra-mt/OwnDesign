@@ -91,7 +91,5 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
-- Production on Railway waits for `main`: `main` has no `frontend/Dockerfile` yet, so the production frontend fails its healthcheck until `dev` moves to `main` ([deployment](deployment.md)).
 - `dev` and `production` share one Supabase project, so their data is mixed.
-- `OPENAI_API_KEY` is empty on Railway (the owner enters it by hand); the consultant answers 503 there.
 - CI on push fails in the fork: its GitHub environment `ci` has no Supabase secrets (the owner adds them).

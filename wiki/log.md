@@ -247,3 +247,16 @@ frontend: 11 passed, the real-YOLOv8 walk test failed. Cause: nginx served `ort-
 deployed to the dev frontend, then 12 of 12 passed. Local regression on the test branch: backend 137 passed,
 frontend 71 passed. Security review of both commits (done inline, two small changes): no finding; `nosniff`
 still set on `.mjs`. Pages: [testing](testing.md), [deployment](deployment.md).
+
+## [2026-11-30] build | Pull requests #4, #5 and #3 merged into the fork's dev
+In that order (`2b2b5a5`, `60d8644`, `56c70fe`). Railway dev redeployed, both SUCCESS; browser journeys against
+the dev site: 12 passed. The owner set `OPENAI_API_KEY` on the backend in both environments.
+
+## [2026-11-30] infra | Production live from main
+Pull request ofra-mt/OwnDesign#6 moved `dev` to `main` (`57e331f`) at the user's request. CI on it: all passed
+except the full backend job, which stops because the fork's `ci` environment has no Supabase secrets (the same suite
+passed locally, 137). Railway production deployed both services, SUCCESS. Checked on production: `/health` ok,
+`config.js` points at the production backend with no secret key, `.mjs` served as JavaScript, `/.env` 404,
+CORS allows only the production frontend (the dev frontend gets 400). Browser journeys against production: 11 passed,
+the guest journey failed once right after the deploy (error not captured) and then passed three runs in a row.
+Pages: [deployment](deployment.md), [open-items](open-items.md).

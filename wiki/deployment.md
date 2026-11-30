@@ -37,8 +37,7 @@ unchanged: `config.js` is written by hand from `config.example.js`.
 | frontend | `API_URL` = `https://${{backend.RAILWAY_PUBLIC_DOMAIN}}`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
 
 - The secret key and the OpenAI key go on the backend only. Never put them on the frontend.
-- `OPENAI_API_KEY` exists on the backend with an empty value, so the AI consultant answers 503. The owner enters
-  the key (and any other key) by hand in Railway.
+- `OPENAI_API_KEY` is set by the owner on the backend in both environments.
 - Both environments use the same Supabase project ([decisions](decisions.md)).
 
 ## Supabase Auth
