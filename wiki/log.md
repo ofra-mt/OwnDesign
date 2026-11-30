@@ -192,6 +192,27 @@ reads through RLS. Its wiki recorded "the app is for customers, not internal des
 not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
 Nothing of it is on `dev`.
 
+## [2026-11-26] plan | How we move: walking paths from a short video
+The user brought the idea (one person, fixed camera, one path, client notes). Plan approved: detection in the
+browser, path drawn over a still frame, notes on the path. The user first chose COCO-SSD over YOLOv8 because of
+the AGPL licence, then asked for YOLOv8. Pages: [walk-paths](walk-paths.md), [decisions](decisions.md).
+
+## [2026-11-26] build | How we move
+Migration `20261126130000_walk_paths.sql` (applied to the dev project with the user's approval),
+`backend/app/routes/walk.py`, `frontend/walk.html`, YOLOv8n (ONNX) with onnxruntime-web in the browser. Commits
+`00d4342`, `8db867c`, `4306f3c`, `878fb02`. Pages: [walk-paths](walk-paths.md), [architecture](architecture.md),
+[overview](overview.md), [open-items](open-items.md), [index](index.md).
+
+## [2026-11-26] test | How we move
+Frontend 71 passed, walking-path API 34 passed, browser 3 passed (real YOLOv8 in one), full backend 133 passed and
+1 failed on a Supabase timeout that passed when run again. Pages: [testing](testing.md).
+
+## [2026-11-26] security | How we move
+`security-review`: no finding. Pages: [security](security.md).
+
+## [2026-11-26] docs | How we move sent as pull request #29
+From the fork branch `feat/walk-paths` to `dev`, with screenshots from `design/walk/`. Not merged.
+
 ## [2026-11-30] infra | Railway project with dev and production environments
 New Railway project `owndesign` from the fork `ofra-mt/OwnDesign`: environments `dev` (branch `dev`) and
 `production` (branch `main`), services `frontend` and `backend` in each, with a public domain each. Frontend:
@@ -199,3 +220,7 @@ nginx image that writes `js/config.js` from environment variables at start. Back
 backends deploy and answer `/health`. The frontends fail until the Dockerfile reaches their branch. Regression:
 backend 100 passed, frontend 57 passed. Security review of the new commits: no findings. Commits `c9196d9`,
 `e86c5dd`. Pages: [deployment](deployment.md), [decisions](decisions.md), [open-items](open-items.md).
+
+## [2026-11-30] build | How we move merged into the fork's dev
+Pull request ofra-mt/OwnDesign#2 merged at the user's request (merge commit `f00e472`), so Railway `dev`
+deploys the walk page. The same work is still open upstream as pull request #29. Pages: [deployment](deployment.md).
