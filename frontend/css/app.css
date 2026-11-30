@@ -581,3 +581,55 @@ label.check { display: flex; align-items: center; gap: 8px; align-self: end; min
 .walk-note-text { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .walk input[type="range"] { padding: 0; height: 28px; accent-color: var(--primary); }
 .walk .checks li:last-child .icon { color: var(--on-secondary-tint); }
+
+/* Homepage scene: a front-view living room whose furniture cycles through three layouts (CSS only).
+   15s loop = 3 holds of 3.5s + 3 moves of 1.5s; keyframe stops: 0-23.333% layout 1, 33.333-56.667% layout 2,
+   66.667-90% layout 3, back to layout 1 at 100%. Offsets are in SVG user units, relative to layout 1. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.home-scene {
+  --scene-sky: #cfe3f1; --scene-lavender: #ddd5ef; --scene-wood: #ecd9bd;
+  margin: 0; overflow: hidden; border-radius: 8px; background: var(--surface-low); box-shadow: var(--shadow-2);
+}
+.home-scene svg { display: block; width: 100%; height: auto; }
+.scene-wall { fill: var(--surface); }
+.scene-floor { fill: var(--scene-wood); }
+.scene-skirting { fill: var(--surface-highest); }
+.scene-frame, .scene-cloud { fill: var(--panel); }
+.scene-sky { fill: var(--scene-sky); }
+.scene-wood { fill: color-mix(in srgb, var(--scene-wood), var(--ink-soft) 25%); }
+.scene-line { fill: var(--outline); }
+.scene-peach { fill: var(--primary-tint); }
+.scene-peach-dark { fill: color-mix(in srgb, var(--primary-tint), var(--primary-bright) 22%); }
+.scene-mint { fill: var(--secondary-tint); }
+.scene-mint-dark { fill: color-mix(in srgb, var(--secondary-tint), var(--secondary) 20%); }
+.scene-cream { fill: var(--caution-tint); }
+.scene-lavender { fill: var(--scene-lavender); }
+.scene-lavender-dark { fill: color-mix(in srgb, var(--scene-lavender), var(--ink-soft) 15%); }
+.scene-leaf { fill: var(--secondary); }
+.scene-leaf-light { fill: color-mix(in srgb, var(--secondary), var(--panel) 30%); }
+.scene-sofa, .scene-armchair, .scene-coffee-table, .scene-rug, .scene-lamp, .scene-side-table, .scene-plant-tall, .scene-plant-small {
+  transform-box: fill-box; transform-origin: center; animation: 15s ease-in-out infinite;
+}
+.scene-sofa { animation-name: scene-sofa; }
+.scene-armchair { animation-name: scene-armchair; }
+.scene-coffee-table { animation-name: scene-coffee-table; }
+.scene-rug { animation-name: scene-rug; }
+.scene-lamp { animation-name: scene-lamp; }
+.scene-side-table { animation-name: scene-side-table; }
+.scene-plant-tall { animation-name: scene-plant-tall; }
+.scene-plant-small { animation-name: scene-plant-small; }
+@keyframes scene-sofa { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(-90px, 0); } 66.667%, 90% { transform: translate(100px, 0); } }
+@keyframes scene-armchair { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(-100px, 0); } 66.667%, 90% { transform: translate(-300px, 0); } }
+@keyframes scene-coffee-table { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(-90px, 0); } 66.667%, 90% { transform: translate(100px, 0); } }
+@keyframes scene-rug { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(-90px, 0); } 66.667%, 90% { transform: translate(100px, 0); } }
+@keyframes scene-lamp { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(-258px, 0); } 66.667%, 90% { transform: translate(-158px, 0); } }
+@keyframes scene-side-table { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(168px, 0); } 66.667%, 90% { transform: translate(-30px, 0); } }
+@keyframes scene-plant-tall { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(320px, 0); } 66.667%, 90% { transform: translate(170px, 0); } }
+/* Layout 3 puts the small plant on the wall shelf. */
+@keyframes scene-plant-small { 0%, 23.333%, 100% { transform: translate(0, 0); } 33.333%, 56.667% { transform: translate(168px, 0); } 66.667%, 90% { transform: translate(214px, -108px); } }
+@media (max-width: 767px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-sofa, .scene-armchair, .scene-coffee-table, .scene-rug, .scene-lamp, .scene-side-table, .scene-plant-tall, .scene-plant-small { animation: none; }
+}

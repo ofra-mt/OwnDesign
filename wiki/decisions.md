@@ -52,3 +52,6 @@ Such lines are moved here and reworded when the pull request is merged.
 - **Railway deploys from the owner's fork `ofra-mt/OwnDesign`**, not from the upstream repository (user's decision, 2026-11-30).
 - **One Supabase project serves both `dev` and `production`** (user's decision, 2026-11-30): fast to set up; test data from `dev` is visible in production.
 - **`dev` deploys from branch `dev`, `production` from `main`** (user's decision).
+
+- **Illustration-only pastels on the homepage** (user's request for pastel colours, 2026-11-30): the scene may use three
+  local colours on `.home-scene`; the rest of the UI keeps to the tokens ([design](design.md)).
