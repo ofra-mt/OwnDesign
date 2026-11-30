@@ -297,3 +297,48 @@ def test_client_portal_entry_points(servers, page, api, make_user):
         page.goto(f"{SITE}/entry.html{query}")
         page.get_by_role("heading", name="This link is not valid").wait_for()
         assert page.get_by_role("link", name="Start designing").count() == 0
+
+
+SCENE_ITEMS = ("sofa", "armchair", "coffee-table", "rug", "lamp", "side-table", "plant-tall", "plant-small")
+
+
+def _sofa_x(page) -> float:
+    return page.locator(".home-scene .scene-sofa").bounding_box()["x"]
+
+
+def test_home_scene_rearranges_the_room(servers, page):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(f"{SITE}/index.html")
+    scene = page.get_by_role("img", name="A Nordic living room whose furniture rearranges into three layouts")
+    scene.wait_for()
+    page.get_by_role("heading", name="Plan your home before you meet your designer.").wait_for()
+    for item in SCENE_ITEMS:
+        assert page.locator(f".home-scene .scene-{item}").count() == 1, item
+    # Wide screens: text and illustration side by side.
+    heading = page.locator(".hero h1").bounding_box()
+    figure = page.locator(".home-scene").bounding_box()
+    assert figure["x"] > heading["x"] + heading["width"] / 2
+
+    # The furniture moves: within one hold and one change (about 5 s) the sofa is somewhere else.
+    start = _sofa_x(page)
+    deadline = time.monotonic() + 8
+    while abs(_sofa_x(page) - start) < 5 and time.monotonic() < deadline:
+        page.wait_for_timeout(250)
+    assert abs(_sofa_x(page) - start) >= 5
+
+    # Narrow screens: the illustration sits under the text and nothing widens the page.
+    for width in (375, 320):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert not overflows(page)
+        box = page.locator(".home-scene").bounding_box()
+        assert box["x"] >= 0 and box["x"] + box["width"] <= width
+        assert box["y"] > page.locator(".hero h1").bounding_box()["y"]
+
+
+def test_home_scene_stands_still_for_reduced_motion(servers, page):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(f"{SITE}/index.html")
+    page.locator(".home-scene .scene-sofa").wait_for()
+    start = _sofa_x(page)
+    page.wait_for_timeout(6000)  # longer than a hold plus a change
+    assert _sofa_x(page) == start
