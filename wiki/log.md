@@ -191,3 +191,11 @@ and the comparison and the 3D walkthrough can be open at once. No security findi
 reads through RLS. Its wiki recorded "the app is for customers, not internal designers" as the user's decision;
 not adopted. A comment on the pull request lists what blocks it; its base was changed from `main` to `dev`.
 Nothing of it is on `dev`.
+
+## [2026-11-30] infra | Railway project with dev and production environments
+New Railway project `owndesign` from the fork `ofra-mt/OwnDesign`: environments `dev` (branch `dev`) and
+`production` (branch `main`), services `frontend` and `backend` in each, with a public domain each. Frontend:
+nginx image that writes `js/config.js` from environment variables at start. Backend: Railpack, uvicorn. Both
+backends deploy and answer `/health`. The frontends fail until the Dockerfile reaches their branch. Regression:
+backend 100 passed, frontend 57 passed. Security review of the new commits: no findings. Commits `c9196d9`,
+`e86c5dd`. Pages: [deployment](deployment.md), [decisions](decisions.md), [open-items](open-items.md).
