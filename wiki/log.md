@@ -228,3 +228,10 @@ deploys the walk page. The same work is still open upstream as pull request #29.
 ## [2026-11-30] infra | Railway deploys on push
 The Railway GitHub app was given access to `ofra-mt/OwnDesign`; deploy triggers created for both services in both
 environments (`dev` and `main`, wait-for-CI off). Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] infra | Railway dev live
+Pull request ofra-mt/OwnDesign#1 merged into `dev` (`1950edc`); Railway deployed frontend and backend in `dev`, both
+SUCCESS. Checked on the cloud: `/health` 200 on both, `js/config.js` points at the dev backend and holds no secret
+key, `walk.html` and `vendor/yolov8n.onnx` served, `/.env` and `/package.json` 404, `/js/` 403 (no listing). CORS:
+the dev frontend origin is allowed, a foreign origin gets 400 without `Access-Control-Allow-Origin`. Browser E2E
+on the cloud not yet run. Pages: [deployment](deployment.md).
