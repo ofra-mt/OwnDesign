@@ -260,3 +260,10 @@ passed locally, 137). Railway production deployed both services, SUCCESS. Checke
 CORS allows only the production frontend (the dev frontend gets 400). Browser journeys against production: 11 passed,
 the guest journey failed once right after the deploy (error not captured) and then passed three runs in a row.
 Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+## [2026-11-30] build | Homepage scene: Nordic living room that rearranges
+Plan approved: inline SVG and CSS keyframes on `index.html`, three layouts, pastel colours, plants, no script. Built by the
+ux-ui-designer agent; the rug's second position was aligned with the sofa afterwards. Tests: two new browser tests in
+`test_e2e.py` (movement, layout at 1440/375/320 px, reduced motion) passed; backend 139 passed, frontend 71 passed.
+Security: static SVG and CSS, no script, no external URL (reviewed inline). Pages: [design](design.md),
+[decisions](decisions.md), [testing](testing.md).

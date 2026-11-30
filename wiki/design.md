@@ -31,6 +31,11 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 
 `index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
 
+**Homepage scene** (`index.html`, `.home-scene` in `app.css`): an inline SVG of a Nordic living room whose furniture
+and plants slide between three layouts in a 15 s CSS loop (`transform` only, no script). Colours are the token tints
+plus three illustration-only pastels (`--scene-sky`, `--scene-lavender`, `--scene-wood`) defined on `.home-scene`,
+not in the global palette. `prefers-reduced-motion` shows layout 1 still.
+
 ## Rules for turning a Stitch screen into a page
 
 - Stitch HTML uses the Tailwind CDN and inline scripts. The app uses neither: plain CSS, ES modules,
