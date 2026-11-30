@@ -261,6 +261,11 @@ CORS allows only the production frontend (the dev frontend gets 400). Browser jo
 the guest journey failed once right after the deploy (error not captured) and then passed three runs in a row.
 Pages: [deployment](deployment.md), [open-items](open-items.md).
 
+## [2026-11-30] infra | CI secrets in the fork
+The owner added `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` to the fork's `ci` environment.
+The failed push run on `dev` was re-run: full backend suite 137 passed. Railway still deploys without waiting for CI.
+Pages: [open-items](open-items.md).
+
 ## [2026-11-30] build | Homepage scene: Nordic living room that rearranges
 Plan approved: inline SVG and CSS keyframes on `index.html`, three layouts, pastel colours, plants, no script. Built by the
 ux-ui-designer agent; the rug's second position was aligned with the sofa afterwards. Tests: two new browser tests in

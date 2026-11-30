@@ -92,4 +92,3 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
 - `dev` and `production` share one Supabase project, so their data is mixed.
-- CI on push fails in the fork: its GitHub environment `ci` has no Supabase secrets (the owner adds them).
