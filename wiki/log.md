@@ -224,3 +224,7 @@ backend 100 passed, frontend 57 passed. Security review of the new commits: no f
 ## [2026-11-30] build | How we move merged into the fork's dev
 Pull request ofra-mt/OwnDesign#2 merged at the user's request (merge commit `f00e472`), so Railway `dev`
 deploys the walk page. The same work is still open upstream as pull request #29. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway deploys on push
+The Railway GitHub app was given access to `ofra-mt/OwnDesign`; deploy triggers created for both services in both
+environments (`dev` and `main`, wait-for-CI off). Pages: [deployment](deployment.md), [open-items](open-items.md).

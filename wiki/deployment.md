@@ -1,7 +1,9 @@
 # Deployment (Railway)
 
 The app runs on Railway in the project `owndesign`, deployed from the user's fork `ofra-mt/OwnDesign`.
-Railway deploys a branch on every push to it.
+Railway deploys a branch on every push to it: each service has a GitHub deploy trigger (`dev` and `main`) with
+wait-for-CI off, since CI in the fork fails without its Supabase secrets. The Railway GitHub app needs access to
+this repository (GitHub, Settings, Applications).
 
 | Environment | Branch | Frontend | Backend |
 |---|---|---|---|

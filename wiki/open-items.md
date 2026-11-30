@@ -95,5 +95,4 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - `dev` and `production` share one Supabase project, so their data is mixed.
 - The Railway frontend domains must be added to Supabase Auth Redirect URLs by hand.
 - `OPENAI_API_KEY` is empty on Railway (the owner enters it by hand); the consultant answers 503 there.
-- Railway has no deploy triggers: the Railway GitHub app has no access to `ofra-mt/OwnDesign`, so pushes to `dev` and `main` do not deploy. The owner grants access on GitHub, then the triggers are created (wait for CI off).
 - CI on push fails in the fork: its GitHub environment `ci` has no Supabase secrets (the owner adds them).
