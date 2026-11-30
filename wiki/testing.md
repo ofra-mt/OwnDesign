@@ -10,6 +10,14 @@ cd frontend && npm test          # plan logic, node --test
 First E2E run needs `uv run playwright install chromium`. Integration and E2E tests are skipped when
 `backend/.env` is missing (a test module must not import `app.main` at module level, or collection fails there). They create users at `*@owndesign-test.example.com` and delete them afterwards.
 
+**Against a deployed site.** Set `E2E_SITE` to a frontend URL and the browser journeys (`test_e2e.py`,
+`test_e2e_design.py`, `test_e2e_walk.py`) run there and start no local servers. The `api` fixture still runs the
+backend in-process, so the site must use the same Supabase project as `backend/.env` ([deployment](deployment.md)).
+
+```sh
+cd backend && E2E_SITE=https://frontend-dev-4c939ea2.up.railway.app uv run pytest tests/test_e2e.py tests/test_e2e_design.py tests/test_e2e_walk.py
+```
+
 ## Suites
 
 | File | Kind | Covers |

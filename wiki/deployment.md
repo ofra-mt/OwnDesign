@@ -16,6 +16,8 @@ this repository (GitHub, Settings, Applications).
   `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, healthcheck `/health`.
 - **frontend**: root directory `/frontend`, built from `frontend/Dockerfile` (nginx:alpine). Only the HTML pages,
   `css/`, `img/`, `js/` and `vendor/` are copied. Healthcheck `/health` (nginx answers it directly).
+  nginx serves `.mjs` as `text/javascript`: its default types lack it, and onnxruntime-web on `walk.html` loads one
+  as a module.
 
 Build and deploy settings live on the Railway services, not in the repository. Railway marks `railway.toml` as
 deprecated and reads it only from the repo root, so the repo has none (commit `e86c5dd`).
@@ -39,7 +41,8 @@ unchanged: `config.js` is written by hand from `config.example.js`.
   the key (and any other key) by hand in Railway.
 - Both environments use the same Supabase project ([decisions](decisions.md)).
 
-## Manual steps outside Railway
+## Supabase Auth
 
-- Supabase, Auth, URL Configuration: add both frontend domains to Redirect URLs. Email sign-in uses
-  `emailRedirectTo: location.href` (`frontend/js/auth.js`).
+Redirect URLs hold `auth.html` of both frontends (dev and production) next to the localhost ones. Email sign-in
+uses `emailRedirectTo: location.href` (`frontend/js/pages/auth.js`); Supabase ignores the query string when it
+matches. A new frontend domain needs its `auth.html` added there.
