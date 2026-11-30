@@ -235,3 +235,7 @@ SUCCESS. Checked on the cloud: `/health` 200 on both, `js/config.js` points at t
 key, `walk.html` and `vendor/yolov8n.onnx` served, `/.env` and `/package.json` 404, `/js/` 403 (no listing). CORS:
 the dev frontend origin is allowed, a foreign origin gets 400 without `Access-Control-Allow-Origin`. Browser E2E
 on the cloud not yet run. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Supabase redirect URLs for Railway
+`auth.html` of the dev and production frontends added to Supabase Auth Redirect URLs (exact URLs, no wildcard,
+like the localhost entries). Pages: [deployment](deployment.md), [open-items](open-items.md).

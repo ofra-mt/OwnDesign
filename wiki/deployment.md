@@ -39,7 +39,8 @@ unchanged: `config.js` is written by hand from `config.example.js`.
   the key (and any other key) by hand in Railway.
 - Both environments use the same Supabase project ([decisions](decisions.md)).
 
-## Manual steps outside Railway
+## Supabase Auth
 
-- Supabase, Auth, URL Configuration: add both frontend domains to Redirect URLs. Email sign-in uses
-  `emailRedirectTo: location.href` (`frontend/js/auth.js`).
+Redirect URLs hold `auth.html` of both frontends (dev and production) next to the localhost ones. Email sign-in
+uses `emailRedirectTo: location.href` (`frontend/js/pages/auth.js`); Supabase ignores the query string when it
+matches. A new frontend domain needs its `auth.html` added there.
