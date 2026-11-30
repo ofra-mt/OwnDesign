@@ -46,3 +46,9 @@ Such lines are moved here and reworded when the pull request is merged.
   view. It goes against PRD 3.3, which excluded interactive 3D navigation; the PRD text has not been updated.
 - **three.js, vendored**, for the walkthrough, with controls written here (pull request #14). Its ready-made
   controls need an import map, which the `script-src 'self'` policy would block as an inline script.
+
+## Deployment
+
+- **Railway deploys from the owner's fork `ofra-mt/OwnDesign`**, not from the upstream repository (user's decision, 2026-11-30).
+- **One Supabase project serves both `dev` and `production`** (user's decision, 2026-11-30): fast to set up; test data from `dev` is visible in production.
+- **`dev` deploys from branch `dev`, `production` from `main`** (user's decision).

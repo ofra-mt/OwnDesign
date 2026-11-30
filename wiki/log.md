@@ -212,3 +212,19 @@ Frontend 71 passed, walking-path API 34 passed, browser 3 passed (real YOLOv8 in
 
 ## [2026-11-26] docs | How we move sent as pull request #29
 From the fork branch `feat/walk-paths` to `dev`, with screenshots from `design/walk/`. Not merged.
+
+## [2026-11-30] infra | Railway project with dev and production environments
+New Railway project `owndesign` from the fork `ofra-mt/OwnDesign`: environments `dev` (branch `dev`) and
+`production` (branch `main`), services `frontend` and `backend` in each, with a public domain each. Frontend:
+nginx image that writes `js/config.js` from environment variables at start. Backend: Railpack, uvicorn. Both
+backends deploy and answer `/health`. The frontends fail until the Dockerfile reaches their branch. Regression:
+backend 100 passed, frontend 57 passed. Security review of the new commits: no findings. Commits `c9196d9`,
+`e86c5dd`. Pages: [deployment](deployment.md), [decisions](decisions.md), [open-items](open-items.md).
+
+## [2026-11-30] build | How we move merged into the fork's dev
+Pull request ofra-mt/OwnDesign#2 merged at the user's request (merge commit `f00e472`), so Railway `dev`
+deploys the walk page. The same work is still open upstream as pull request #29. Pages: [deployment](deployment.md).
+
+## [2026-11-30] infra | Railway deploys on push
+The Railway GitHub app was given access to `ofra-mt/OwnDesign`; deploy triggers created for both services in both
+environments (`dev` and `main`, wait-for-CI off). Pages: [deployment](deployment.md), [open-items](open-items.md).
