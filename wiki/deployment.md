@@ -29,11 +29,12 @@ unchanged: `config.js` is written by hand from `config.example.js`.
 
 | Service | Variables |
 |---|---|
-| backend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `OPENAI_MODEL`, `ALLOWED_ORIGINS` = `https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}` |
+| backend | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `ALLOWED_ORIGINS` = `https://${{frontend.RAILWAY_PUBLIC_DOMAIN}}` |
 | frontend | `API_URL` = `https://${{backend.RAILWAY_PUBLIC_DOMAIN}}`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` |
 
 - The secret key and the OpenAI key go on the backend only. Never put them on the frontend.
-- `OPENAI_API_KEY` is not set yet, so the AI consultant answers 503 until it is added to the backend.
+- `OPENAI_API_KEY` exists on the backend with an empty value, so the AI consultant answers 503. The owner enters
+  the key (and any other key) by hand in Railway.
 - Both environments use the same Supabase project ([decisions](decisions.md)).
 
 ## Manual steps outside Railway
