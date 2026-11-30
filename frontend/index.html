@@ -17,8 +17,75 @@
   </header>
   <main class="page">
     <section class="hero">
-      <h1>Plan your home before you meet your designer.</h1>
-      <p class="muted">Draw your floor plan, try layouts and furniture, and hand your interior designer a clear starting point instead of a blank page.</p>
+      <div class="hero-text">
+        <h1>Plan your home before you meet your designer.</h1>
+        <p class="muted">Draw your floor plan, try layouts and furniture, and hand your interior designer a clear starting point instead of a blank page.</p>
+      </div>
+      <figure class="home-scene">
+        <svg viewBox="0 0 400 260" role="img" aria-labelledby="home-scene-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="home-scene-title">A Nordic living room whose furniture rearranges into three layouts</title>
+          <!-- Static room -->
+          <rect class="scene-wall" width="400" height="200"/>
+          <rect class="scene-floor" y="200" width="400" height="60"/>
+          <rect class="scene-skirting" y="197" width="400" height="5"/>
+          <rect class="scene-frame" x="36" y="32" width="88" height="92" rx="6"/>
+          <rect class="scene-sky" x="42" y="38" width="76" height="80" rx="3"/>
+          <ellipse class="scene-cloud" cx="70" cy="62" rx="14" ry="5"/>
+          <rect class="scene-frame" x="78" y="38" width="4" height="80"/>
+          <rect class="scene-frame" x="42" y="76" width="76" height="4"/>
+          <rect class="scene-wood" x="286" y="96" width="78" height="5" rx="2"/>
+          <rect class="scene-peach" x="294" y="80" width="6" height="16" rx="1"/>
+          <rect class="scene-mint" x="301" y="78" width="6" height="18" rx="1"/>
+          <rect class="scene-lavender" x="308" y="83" width="6" height="13" rx="1"/>
+          <!-- Moving items, drawn back to front; positions here are layout 1 -->
+          <g class="scene-rug"><rect class="scene-peach-dark" x="150" y="228" width="120" height="10" rx="5"/></g>
+          <g class="scene-plant-tall">
+            <ellipse class="scene-leaf" cx="35" cy="170" rx="7" ry="28"/>
+            <ellipse class="scene-leaf-light" cx="25" cy="182" rx="6" ry="20" transform="rotate(-25 25 182)"/>
+            <ellipse class="scene-leaf-light" cx="45" cy="182" rx="6" ry="20" transform="rotate(25 45 182)"/>
+            <rect class="scene-frame" x="24" y="204" width="22" height="28" rx="4"/>
+          </g>
+          <g class="scene-lamp">
+            <rect class="scene-line" x="287" y="138" width="2" height="92"/>
+            <rect class="scene-line" x="280" y="228" width="16" height="4" rx="2"/>
+            <path class="scene-cream" d="M278 120h20l6 20h-32z"/>
+          </g>
+          <g class="scene-side-table">
+            <rect class="scene-wood" x="124" y="206" width="4" height="24"/>
+            <rect class="scene-wood" x="116" y="229" width="20" height="3" rx="1.5"/>
+            <rect class="scene-wood" x="110" y="204" width="32" height="4" rx="2"/>
+          </g>
+          <g class="scene-plant-small">
+            <ellipse class="scene-leaf" cx="126" cy="180" rx="5" ry="10"/>
+            <ellipse class="scene-leaf-light" cx="120" cy="184" rx="4" ry="8" transform="rotate(-30 120 184)"/>
+            <ellipse class="scene-leaf-light" cx="132" cy="184" rx="4" ry="8" transform="rotate(30 132 184)"/>
+            <rect class="scene-peach" x="119" y="190" width="14" height="14" rx="3"/>
+          </g>
+          <g class="scene-sofa">
+            <rect class="scene-line" x="156" y="226" width="4" height="6"/>
+            <rect class="scene-line" x="260" y="226" width="4" height="6"/>
+            <rect class="scene-mint" x="154" y="182" width="112" height="30" rx="8"/>
+            <rect class="scene-cream" x="168" y="188" width="26" height="18" rx="5"/>
+            <rect class="scene-peach" x="226" y="188" width="26" height="18" rx="5"/>
+            <rect class="scene-mint" x="150" y="204" width="120" height="22" rx="6"/>
+            <rect class="scene-mint-dark" x="146" y="196" width="16" height="30" rx="6"/>
+            <rect class="scene-mint-dark" x="258" y="196" width="16" height="30" rx="6"/>
+          </g>
+          <g class="scene-armchair">
+            <rect class="scene-line" x="324" y="226" width="3" height="6"/>
+            <rect class="scene-line" x="363" y="226" width="3" height="6"/>
+            <rect class="scene-lavender" x="324" y="186" width="42" height="28" rx="8"/>
+            <rect class="scene-lavender" x="320" y="208" width="50" height="18" rx="6"/>
+            <rect class="scene-lavender-dark" x="316" y="200" width="12" height="26" rx="5"/>
+            <rect class="scene-lavender-dark" x="362" y="200" width="12" height="26" rx="5"/>
+          </g>
+          <g class="scene-coffee-table">
+            <rect class="scene-line" x="186" y="216" width="3" height="16"/>
+            <rect class="scene-line" x="231" y="216" width="3" height="16"/>
+            <rect class="scene-wood" x="180" y="212" width="60" height="5" rx="2.5"/>
+          </g>
+        </svg>
+      </figure>
     </section>
     <div class="row">
       <section class="card grow">
